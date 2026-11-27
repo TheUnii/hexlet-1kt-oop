@@ -16,6 +16,27 @@
  */
 'use strict';
 
+const playlist = {
+  tracks: [],
+
+  add(title, artist) {
+    this.tracks.push({ title, artist });
+  },
+
+  count() {
+    return this.tracks.length;
+  },
+
+  byArtist(artist) {
+    return this.tracks
+      .filter(track => track.artist === artist)
+      .map(track => track.title);
+  },
+
+  clear() {
+    this.tracks = [];
+  }
+};
 // ваш код здесь
 
 
